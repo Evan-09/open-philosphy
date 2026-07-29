@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《打开：周濂的100堂西方哲学课》思维导图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .header {
+    text-align: center;
+    padding: 30px 20px 10px;
+    color: #e0e0e0;
+  }
+  .header h1 {
+    font-size: 2.2em;
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    color: #8899aa;
+    font-size: 0.95em;
+    letter-spacing: 2px;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 10px 20px 20px;
+  }
+  .legend span {
+    display: flex; align-items: center; gap: 6px;
+    color: #aaa; font-size: 0.85em;
+  }
+  .legend .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Era sections */
+  .era {
+    margin-bottom: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .era-header {
+    padding: 18px 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s;
+    user-select: none;
+  }
+  .era-header:hover { filter: brightness(1.15); }
+  .era-icon { font-size: 1.8em; }
+  .era-title {
+    flex: 1;
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #fff;
+  }
+  .era-subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85em;
+  }
+  .era-toggle {
+    font-size: 1.2em;
+    color: #fff;
+    transition: transform 0.3s;
+  }
+  .era.collapsed .era-toggle { transform: rotate(-90deg); }
+  .era.collapsed .era-body { display: none; }
+
+  /* Era colors */
+  .era-greek .era-header { background: linear-gradient(135deg, #c94b4b, #8e2d2d); }
+  .era-medieval .era-header { background: linear-gradient(135deg, #6d4c41, #4e342e); }
+  .era-modern .era-header { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+  .era-german .era-header { background: linear-gradient(135deg, #1565c0, #0d47a1); }
+  .era-contemp .era-header { background: linear-gradient(135deg, #6a1b9a, #4a148c); }
+  .era-postmodern .era-header { background: linear-gradient(135deg, #e65100, #bf360c); }
+
+  .era-body {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-top: none;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 14px;
+  }
+
+  /* Philosopher card */
+  .philo-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .philo-card:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+  }
+  .philo-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .era-greek .philo-card::before { background: #c94b4b; }
+  .era-medieval .philo-card::before { background: #8d6e63; }
+  .era-modern .philo-card::before { background: #43a047; }
+  .era-german .philo-card::before { background: #42a5f5; }
+  .era-contemp .philo-card::before { background: #ab47bc; }
+  .era-postmodern .philo-card::before { background: #ff7043; }
+
+  .philo-name {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .philo-dates {
+    font-size: 0.78em;
+    color: #777;
+    margin-bottom: 10px;
+  }
+  .philo-idea {
+    font-size: 0.88em;
+    color: #c0c8d0;
+    line-height: 1.55;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 6px;
+    border-left: 3px solid rgba(255,255,255,0.12);
+  }
+  .philo-quote {
+    font-size: 0.84em;
+    color: #ffd54f;
+    font-style: italic;
+    line-height: 1.5;
+    padding: 6px 0;
+    display: flex;
+    gap: 6px;
+  }
+  .philo-quote::before {
+    content: '"';
+    font-size: 1.6em;
+    color: rgba(255,213,79,0.4);
+    line-height: 1;
+  }
+
+  /* Search */
+  .search-bar {
+    text-align: center;
+    padding: 0 20px 24px;
+  }
+  .search-bar input {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .search-bar input:focus {
+    border-color: #ffd54f;
+    box-shadow: 0 0 18px rgba(255,213,79,0.15);
+  }
+  .search-bar input::placeholder { color: #667; }
+
+  .highlight { background: rgba(255,213,79,0.2); border-color: #ffd54f !important; }
+
+  /* Stats */
+  .stats {
+    text-align: center;
+    color: #667;
+    font-size: 0.85em;
+    padding-bottom: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .era-body { grid-template-columns: 1fr; }
+    .header h1 { font-size: 1.5em; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>《打开：周濂的100堂西方哲学课》</h1>
+  <div class="subtitle">哲学家思想素材与名言 · 思维导图</div>
+</div>
+
+<div class="legend">
+  <span><div class="dot" style="background:#c94b4b"></div>古希腊哲学</span>
+  <span><div class="dot" style="background:#8d6e63"></div>中世纪哲学</span>
+  <span><div class="dot" style="background:#43a047"></div>近代哲学</span>
+  <span><div class="dot" style="background:#42a5f5"></div>德国古典哲学</span>
+  <span><div class="dot" style="background:#ab47bc"></div>现代哲学</span>
+  <span><div class="dot" style="background:#ff7043"></div>当代与后现代</span>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="搜索哲学家、思想或名言..." oninput="searchPhilo()">
+</div>
+<div class="stats" id="stats">共收录 <strong id="count">0</strong> 位哲学家</div>
+
+<div class="container" id="container"></div>
+
+<script>
+const data = [
+  {
+    era: "古希腊哲学：理性的诞生",
+    subtitle: "公元前6世纪 — 公元前3世纪",
+    cls: "era-greek",
+    icon: "🏛️",
+    philosophers: [
+      { name: "泰勒斯", dates: "约前624—前546", idea: "水是万物的本原。首次用自然而非神话解释世界，开启西方哲学传统。", quote: "万物起源于水。" },
+      { name: "毕达哥拉斯", dates: "约前570—前495", idea: "数是万物的本原。数学结构与和谐是宇宙的根本原则。", quote: "万物皆数。" },
+      { name: "赫拉克利特", dates: "约前535—前475", idea: "万物流变，火为本原。对立统一是宇宙的法则，斗争是万物之父。", quote: "人不能两次踏进同一条河流。" },
+      { name: "巴门尼德", dates: "约前515—前450", idea: "存在者存在，不存在者不存在。存在是一，不动不变，感官世界只是幻象。", quote: "存在是一，不动不变。" },
+      { name: "德谟克利特", dates: "约前460—前370", idea: "原子与虚空构成世界。一切现象都是原子在虚空中的运动与组合。", quote: "世界由不可分的原子组成。" },
+      { name: "苏格拉底", dates: "前470—前399", idea: "无知之知；认识你自己；德性即知识；精神助产术。无人有意作恶，恶行源于无知。", quote: "未经审视的人生不值得过。" },
+      { name: "柏拉图", dates: "前427—前347", idea: "理念论：理念世界是真实的，感官世界只是摹本。洞穴寓言、灵魂三分、哲学王。", quote: "理念是真实存在的模型。" },
+      { name: "亚里士多德", dates: "前384—前322", idea: "四因说（质料因、形式因、动力因、目的因）；中道伦理学；幸福是实现活动。", quote: "人是理性的动物。" },
+      { name: "伊壁鸠鲁", dates: "前341—前270", idea: "快乐主义：追求精神宁静，而非感官放纵。快乐是身体无痛苦与灵魂不扰。", quote: "快乐是身体的无痛苦和灵魂的不受干扰。" },
+      { name: "斯多葛学派", dates: "前3世纪起", idea: "顺应自然而生活，控制能控制的，接受不能改变的。内心的自由即真正的自由。", quote: "不是事物本身，而是你对事物的看法困扰着你。" },
+      { name: "怀疑论（皮浪）", dates: "约前360—前270", idea: "悬置判断以获得心灵安宁。任何断言都可以找到同样有力的反面论证。", quote: "不作判断，心灵平静。" }
+    ]
+  },
+  {
+    era: "中世纪哲学：信仰与理性",
+    subtitle: "公元4世纪 — 15世纪",
+    cls: "era-medieval",
+    icon: "⛪",
+    philosophers: [
+      { name: "奥古斯丁", dates: "354—430", idea: "原罪论、自由意志说、上帝之城与地上之城。信仰先于理性，恩典先于善功。", quote: "除非相信，否则不能理解。" },
+      { name: "托马斯·阿奎那", dates: "1225—1274", idea: "五路证明上帝存在；将亚里士多德哲学纳入基督教体系；自然理性与信仰不矛盾。", quote: "恩典并不摧毁自然，而是成全自然。" },
+      { name: "威廉·奥卡姆", dates: "约1287—1347", idea: "唯名论：共相只是名称，无实在性。奥卡姆剃刀——如无必要，勿增实体。", quote: "如无必要，勿增实体。（奥卡姆剃刀）" },
+      { name: "马丁·路德", dates: "1483—1546", idea: "因信称义；唯独圣经；人人皆祭司。发动宗教改革，打破教会权威垄断。", quote: "个人行走在信心的荒凉地带。" }
+    ]
+  },
+  {
+    era: "近代哲学：认识论转向",
+    subtitle: "16世纪 — 18世纪",
+    cls: "era-modern",
+    icon: "🔍",
+    philosophers: [
+      { name: "笛卡尔", dates: "1596—1650", idea: "普遍怀疑方法论；我思故我在（Cogito ergo sum）；身心二元论；近代哲学之父。", quote: "我思故我在。" },
+      { name: "斯宾诺莎", dates: "1632—1677", idea: "神即自然（泛神论）；一切皆必然，自由是认识必然；用几何学方式论证伦理学。", quote: "不以哭泣面对世界，而以理解。" },
+      { name: "莱布尼茨", dates: "1646—1716", idea: "单子论：世界由不可分的单子构成；前定和谐；我们生活在所有可能世界中最好的一个。", quote: "我们生活在所有可能世界中最好的一个。" },
+      { name: "约翰·洛克", dates: "1632—1704", idea: "白板说：人心如白纸，一切知识来自经验。第一性质与第二性质的区分。社会契约与自然权利。", quote: "人心是一张白纸。" },
+      { name: "贝克莱", dates: "1685—1753", idea: "存在就是被感知（Esse est percipi）。物质实体不存在，只有心灵与观念。", quote: "存在即被感知。" },
+      { name: "大卫·休谟", dates: "1711—1776", idea: "因果只是心理习惯；自我只是一束知觉；事实与价值的鸿沟；彻底的经验论与怀疑论。", quote: "理性是且只是激情的奴隶。" },
+      { name: "霍布斯", dates: "1588—1679", idea: "自然状态是一切人对一切人的战争；社会契约与利维坦（国家主权）。", quote: "人对人是狼。" },
+      { name: "卢梭", dates: "1712—1778", idea: "人生而自由却无往不在枷锁之中；公意与社会契约；私有制是人类不平等的起源。", quote: "人生而自由，却无往不在枷锁之中。" }
+    ]
+  },
+  {
+    era: "德国古典哲学：理性的高峰",
+    subtitle: "18世纪末 — 19世纪初",
+    cls: "era-german",
+    icon: "🏔️",
+    philosophers: [
+      { name: "康德", dates: "1724—1804", idea: "哥白尼式革命：对象符合认识而非认识符合对象。现象与物自体二分。绝对命令：只按能成为普遍法则的准则行动。", quote: "人是目的，永远不能仅仅当作手段。" },
+      { name: "康德", dates: "1724—1804", idea: "人为自然立法。先天综合判断。自律给我自由。道德律与星空同等敬畏。", quote: "有两样东西，我愈经常持久地思索，它们就使内心充满常新而日增的惊奇和敬畏：我头上的星空和我心中的道德律。" },
+      { name: "黑格尔", dates: "1770—1831", idea: "绝对精神自我展开的辩证法（正—反—合）；历史是理性的展开；主奴辩证法。", quote: "凡是现实的都是合乎理性的，凡是合乎理性的都是现实的。" },
+      { name: "黑格尔", dates: "1770—1831", idea: "实体即主体；真理是全体而非片段；为承认而斗争是历史的动力。", quote: "真理是全体。" }
+    ]
+  },
+  {
+    era: "现代哲学：反叛与多元",
+    subtitle: "19世纪 — 20世纪中期",
+    cls: "era-contemp",
+    icon: "⚡",
+    philosophers: [
+      { name: "叔本华", dates: "1788—1860", idea: "世界是意志的表象；生存意志是痛苦的根源；悲观主义哲学。艺术与禁欲是解脱之道。", quote: "人生如钟摆，在痛苦与无聊间摇摆。" },
+      { name: "尼采", dates: "1844—1900", idea: "上帝死了；超人哲学；权力意志；重估一切价值；永恒轮回。主人道德与奴隶道德之区分。", quote: "上帝死了。那些杀不死我的，必使我更强大。" },
+      { name: "尼采", dates: "1844—1900", idea: "精神三变：骆驼→狮子→孩子。成为你自己。在自己身上克服时代。", quote: "人是一根绳索，架在动物与超人之间。" },
+      { name: "边沁/密尔", dates: "18—19世纪", idea: "功利主义：行为的道德价值取决于其产生的幸福（快乐）总量。最大多数人的最大幸福。", quote: "最大多数人的最大幸福。" },
+      { name: "马克思", dates: "1818—1883", idea: "历史唯物主义；异化劳动；阶级斗争；经济基础决定上层建筑。实践哲学。", quote: "哲学家们只是用不同的方式解释世界，而问题在于改变世界。" },
+      { name: "弗洛伊德", dates: "1856—1939", idea: "无意识理论；本我、自我、超我三层人格结构；梦是无意识的捷径。", quote: "梦是无意识的捷径。" },
+      { name: "胡塞尔", dates: "1859—1938", idea: "现象学还原：悬置自然态度，回到意识给予对象的原初方式。回到事物本身。", quote: "回到事物本身！" },
+      { name: "海德格尔", dates: "1889—1976", idea: "此在（Dasein）分析；被抛、烦、向死存在。常人沉沦与本真存在。", quote: "人是向死而生的存在。" },
+      { name: "海德格尔", dates: "1889—1976", idea: "存在与存在者的区分（存在论差异）。语言是存在之家。诗意地栖居。", quote: "语言是存在之家。" },
+      { name: "萨特", dates: "1905—1980", idea: "存在先于本质；人是绝对自由的，人被判决为自由；自欺是不诚实的逃避。", quote: "存在先于本质。人被判决为自由。" },
+      { name: "萨特", dates: "1905—1980", idea: "他人即地狱（在注视中异化）；人是其所不是，不是其所是。", quote: "他人即地狱。" },
+      { name: "加缪", dates: "1913—1960", idea: "荒谬哲学：世界无意义，但人渴望意义，两者冲突产生荒谬。反抗荒谬即人的尊严。", quote: "我们必须想象西西弗斯是幸福的。" },
+      { name: "维特根斯坦", dates: "1889—1951", idea: "早期：语言图像论，语言是世界的逻辑图像。可说与不可说的界限。", quote: "凡可说的，都能说清楚；对不可说之事，必须保持沉默。" },
+      { name: "维特根斯坦", dates: "1889—1951", idea: "后期：语言游戏、家族相似、意义即使用。哲学是治疗而非理论。", quote: "语言的意义在于使用。" }
+    ]
+  },
+  {
+    era: "当代与后现代哲学：反思现代性",
+    subtitle: "20世纪中期至今",
+    cls: "era-postmodern",
+    icon: "🌐",
+    philosophers: [
+      { name: "波普尔", dates: "1902—1994", idea: "证伪主义：科学理论必须能证伪。开放社会及其敌人。批判历史决定论。", quote: "科学理论必须能证伪。" },
+      { name: "汉娜·阿伦特", dates: "1906—1975", idea: "平庸之恶：恶可以源于不思考的服从。极权主义的起源。积极生活的三重结构。", quote: "平庸之恶在于不思考。" },
+      { name: "福柯", dates: "1926—1984", idea: "权力/知识共生关系；规训社会与全景敞视；话语构建现实。主体是被建构的。", quote: "权力不是被占有的，而是被行使的。" },
+      { name: "德里达", dates: "1930—2004", idea: "解构主义：颠覆逻各斯中心主义。延异——意义永远在差异中延迟。", quote: "文本之外别无他物。" },
+      { name: "约翰·罗尔斯", dates: "1921—2002", idea: "正义即公平。无知之幕下的原初状态。两个正义原则：平等自由原则+差别原则。", quote: "正义是社会制度的首要价值。" }
+    ]
+  }
+];
+
+let totalCount = 0;
+
+function renderMindMap() {
+  const container = document.getElementById('container');
+  let html = '';
+  totalCount = 0;
+
+  data.forEach(era => {
+    totalCount += era.philosophers.length;
+    html += `<div class="era ${era.cls}">`;
+    html += `<div class="era-header" onclick="this.parentElement.classList.toggle('collapsed')">`;
+    html += `<span class="era-icon">${era.icon}</span>`;
+    html += `<div><div class="era-title">${era.era}</div><div class="era-subtitle">${era.subtitle}</div></div>`;
+    html += `<span class="era-toggle">▼</span></div>`;
+    html += `<div class="era-body">`;
+
+    era.philosophers.forEach(p => {
+      html += `<div class="philo-card" data-search="${p.name} ${p.idea} ${p.quote}">`;
+      html += `<div class="philo-name">${p.name}</div>`;
+      html += `<div class="philo-dates">${p.dates}</div>`;
+      html += `<div class="philo-idea">${p.idea}</div>`;
+      html += `<div class="philo-quote">${p.quote}</div>`;
+      html += `</div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+  document.getElementById('count').textContent = totalCount;
+}
+
+function searchPhilo() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.philo-card');
+  const eras = document.querySelectorAll('.era');
+  let visibleCount = 0;
+
+  if (!query) {
+    // Show all
+    cards.forEach(c => { c.style.display = ''; c.classList.remove('highlight'); });
+    eras.forEach(e => e.classList.remove('collapsed'));
+    document.getElementById('count').textContent = totalCount;
+    return;
+  }
+
+  eras.forEach(e => e.classList.remove('collapsed'));
+
+  cards.forEach(c => {
+    const text = (c.getAttribute('data-search') || '').toLowerCase();
+    if (text.includes(query)) {
+      c.style.display = '';
+      c.classList.add('highlight');
+      visibleCount++;
+    } else {
+      c.style.display = 'none';
+      c.classList.remove('highlight');
+    }
+  });
+
+  document.getElementById('count').textContent = visibleCount;
+}
+
+renderMindMap();
+</script>
+
+</body>
+</html>
